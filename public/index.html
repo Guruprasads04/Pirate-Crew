@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pirate Crew — Curse of the Sunken Compass</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">{ "imports": { "three": "/vendor/three.module.js" } }</script>
+</head>
+<body>
+  <canvas id="c"></canvas>
+
+  <!-- ===== LOBBY ===== -->
+  <div id="lobby" class="screen">
+    <div class="panel lobby-panel">
+      <h1>🏴‍☠️ Pirate Crew</h1>
+      <h2>The Curse of the Sunken Compass</h2>
+
+      <div id="lobby-start">
+        <label>Pirate name <input id="name" maxlength="14" placeholder="Captain Noodle" /></label>
+        <div class="label">Pick your colour</div>
+        <div id="colors" class="colors"></div>
+        <div class="row">
+          <button id="btn-create" class="btn big">⚓ Create a Ship</button>
+        </div>
+        <div class="or">— or join your friends —</div>
+        <div class="row">
+          <input id="code" maxlength="4" placeholder="CODE" class="code-input" />
+          <button id="btn-join" class="btn">Join Crew</button>
+        </div>
+        <div id="lobby-err" class="err"></div>
+      </div>
+
+      <div id="lobby-room" class="hidden">
+        <div class="room-code">Ship code: <b id="room-code">----</b> <button id="btn-copy" class="btn tiny">copy</button></div>
+        <p class="hint">Share this code so your crew can join (max 8).</p>
+        <div class="label">Choose your job</div>
+        <div id="roles" class="roles"></div>
+        <div class="label">Crew aboard</div>
+        <ul id="crew" class="crew"></ul>
+        <button id="btn-start" class="btn big">⛵ Set Sail!</button>
+        <p id="wait-host" class="hint hidden">Waiting for the host to set sail…</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HUD ===== -->
+  <div id="hud" class="hidden">
+    <div id="obj" class="panel obj">
+      <div id="chapter-title" class="chapter-title"></div>
+      <ul id="objectives"></ul>
+    </div>
+    <div class="panel bars">
+      <div class="bar-label">⛵ Hull</div><div class="bar"><div id="hull" class="fill hull"></div></div>
+      <div class="bar-label">🌊 Water in hold</div><div class="bar"><div id="water" class="fill water"></div></div>
+      <div id="enemy-wrap" class="hidden">
+        <div class="bar-label" id="enemy-name">Enemy</div><div class="bar"><div id="enemy" class="fill enemy"></div></div>
+      </div>
+      <div class="clue-count">🔎 Clues: <span id="clue-count">0</span>/4 — <span class="hint">Mystery Board (stern, left)</span></div>
+    </div>
+    <div id="role-badge" class="panel role-badge"></div>
+    <div id="prompt" class="prompt hidden"></div>
+    <div id="toasts" class="toasts"></div>
+    <div id="chat" class="chat">
+      <div id="chat-log"></div>
+      <input id="chat-in" maxlength="120" placeholder="Press Enter to chat" />
+    </div>
+    <div class="help">WASD move · Drag mouse to look · Space jump · <b>E</b> interact (hold to repair/fire) · Enter chat</div>
+  </div>
+
+  <!-- story dialogue -->
+  <div id="story" class="story hidden">
+    <div id="story-who" class="who"></div>
+    <div id="story-text" class="text"></div>
+    <div class="next">click / Space ▸</div>
+  </div>
+
+  <!-- big chapter card -->
+  <div id="card" class="card hidden"></div>
+  <div id="flash" class="flash"></div>
+
+  <!-- modals -->
+  <div id="modal" class="modal hidden"><div class="panel modal-box" id="modal-box"></div></div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

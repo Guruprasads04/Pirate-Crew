@@ -1,0 +1,313 @@
+<title>Pirate Crew Storyboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&family=Courier+Prime&display=swap">
+<style>
+/* Layout: a director's storyboard sheet — numbered frames (they ARE a sequence) on a night-sea ground, parchment frames, chapter bands. */
+:root {
+  --sea: #0e2a36;      /* page ground */
+  --sea2: #15394a;     /* chapter band */
+  --paper: #f7ecd2;    /* frame card */
+  --ink: #2a1a0d;      /* text on paper */
+  --wood: #6b3f1d;     /* borders */
+  --gold: #ffc93c;     /* accent */
+  --brick: #d9412e;    /* twist / danger */
+  --foam: #cfe6ec;     /* text on sea */
+  --muted: #8fb0bb;
+  --display: 'Lilita One', 'Trebuchet MS', sans-serif;
+  --body: 'Nunito', system-ui, sans-serif;
+  --mono: 'Courier Prime', ui-monospace, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--sea); color: var(--foam); font-family: var(--body); font-size: 16px; line-height: 1.5; margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 64px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: .4px; text-wrap: balance; margin: 0; }
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; }
+.hero h1 { font-size: clamp(40px, 7vw, 76px); line-height: .95; color: var(--gold); text-shadow: 4px 4px 0 var(--wood); }
+.hero .sub { font-family: var(--display); font-size: clamp(20px, 2.6vw, 28px); color: var(--paper); margin-top: 8px; }
+.hero p { max-width: 60ch; color: var(--foam); }
+.slate { font-family: var(--mono); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; }
+.slate b { color: var(--paper); font-weight: 400; }
+.hero-art { background: var(--paper); border: 4px solid var(--wood); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 0 var(--wood); }
+.hero-art svg { display: block; width: 100%; height: auto; }
+
+section { margin-top: 56px; }
+.label { font-family: var(--mono); text-transform: uppercase; letter-spacing: 2px; font-size: 12px; color: var(--gold); }
+section > h2 { font-size: clamp(28px, 4vw, 40px); color: var(--paper); margin: 4px 0 18px; }
+
+/* crew */
+.crew { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.who { background: var(--paper); color: var(--ink); border-radius: 12px; padding: 12px 14px 14px; display: grid; gap: 6px; align-content: start; }
+.who svg { width: 100%; height: 130px; background: #e9dbb6; border-radius: 8px; }
+.who h3 { font-size: 22px; color: var(--brick); }
+.who .stat { font-family: var(--mono); font-size: 12px; color: var(--wood); }
+.who p { margin: 0; font-size: 14px; font-weight: 700; }
+.suspects .who h3 { color: var(--wood); }
+
+/* flow */
+.flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 800; }
+.flow span { background: var(--sea2); border: 2px solid #2b5d72; border-radius: 999px; padding: 6px 14px; }
+.flow i { color: var(--gold); font-style: normal; }
+
+/* chapters + frames */
+.chapter { background: var(--sea2); border-radius: 16px; padding: 18px; margin-top: 22px; }
+.chapter header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; margin-bottom: 14px; }
+.chapter h3 { font-size: 26px; color: var(--gold); }
+.chapter .wx { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.frame { background: var(--paper); color: var(--ink); border-radius: 10px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; border: 3px solid var(--wood); }
+.frame .shot { position: relative; border-bottom: 3px solid var(--wood); }
+.frame .shot svg { display: block; width: 100%; height: auto; }
+.frame .no { position: absolute; top: 6px; left: 6px; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+.frame .twist { position: absolute; top: 6px; right: 6px; background: var(--brick); color: #fff; font-family: var(--display); font-size: 13px; padding: 2px 10px; border-radius: 6px; transform: rotate(3deg); }
+.frame .txt { padding: 10px 12px 12px; display: grid; gap: 6px; align-content: start; font-size: 14px; }
+.frame h4 { font-family: var(--display); font-weight: 400; font-size: 18px; margin: 0; }
+.frame .line { font-style: italic; border-left: 3px solid var(--gold); padding-left: 8px; }
+.frame .line b { font-style: normal; }
+.frame .play { font-family: var(--mono); font-size: 12.5px; color: var(--wood); }
+.frame .play::before { content: '▶ PLAY: '; color: var(--brick); }
+
+/* tables */
+.tablebox { overflow-x: auto; background: var(--paper); border-radius: 12px; border: 3px solid var(--wood); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; color: var(--ink); font-size: 14px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #d8c59a; vertical-align: top; }
+th { font-family: var(--display); font-weight: 400; font-size: 16px; background: #eedfba; }
+td.p { color: var(--brick); font-weight: 800; }
+td.c { color: #2f7a4b; font-weight: 800; }
+.endings { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.end { background: var(--paper); color: var(--ink); border-radius: 12px; padding: 16px; border-top: 8px solid var(--gold); }
+.end.bad { border-top-color: var(--brick); }
+.end h3 { font-size: 22px; }
+.end p { margin: 6px 0 0; font-size: 14.5px; font-weight: 700; }
+code, .cmd { font-family: var(--mono); }
+.cmd { display: block; background: #0a1f28; color: var(--gold); padding: 10px 14px; border-radius: 8px; overflow-x: auto; white-space: pre; font-size: 14px; }
+.how { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.how ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+footer { margin-top: 48px; font-family: var(--mono); color: var(--muted); font-size: 12px; }
+@media (max-width: 900px) { .frames { grid-template-columns: repeat(2, minmax(0, 1fr)); } .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .frames, .endings, .how { grid-template-columns: 1fr; } }
+</style>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="label">Game storyboard · v1</div>
+      <h1>Pirate Crew</h1>
+      <div class="sub">The Curse of the Sunken Compass</div>
+      <p>A 1–8 player online co-op voyage. Friends create a room, each picks a job aboard one toy-brick pirate ship, and together they sail five chapters of storms, sea monsters and riddles. Somebody aboard is whispering fake orders. Clues found along the way decide who the Captain accuses at the end, and that accusation changes the final battle and the ending.</p>
+      <div class="slate"><span>GENRE <b>co-op party · mystery</b></span><span>PLAYERS <b>1–8 per room</b></span><span>SESSION <b>~15 min</b></span><span>LOOK <b>chunky toy-brick crew</b></span></div>
+    </div>
+    <div class="hero-art" id="hero"></div>
+  </div>
+
+  <section>
+    <div class="label">The crew you play</div>
+    <h2>Four jobs, one ship</h2>
+    <div class="crew" id="crew"></div>
+  </section>
+
+  <section>
+    <div class="label">The suspects (non-player characters)</div>
+    <h2>Someone aboard is a traitor</h2>
+    <div class="crew suspects" id="suspects"></div>
+  </section>
+
+  <section>
+    <div class="label">Session flow</div>
+    <h2>From room code to treasure</h2>
+    <div class="flow">
+      <span>Create a Ship</span><i>→</i><span>Share 4-letter code</span><i>→</i><span>Friends join</span><i>→</i><span>Pick jobs</span><i>→</i><span>Set Sail</span><i>→</i><span>5 chapters</span><i>→</i><span>Captain's accusation</span><i>→</i><span>Final battle</span><i>→</i><span>Ending</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Storyboard</div>
+    <h2>Shot by shot</h2>
+    <div id="board"></div>
+  </section>
+
+  <section>
+    <div class="label">Mystery design</div>
+    <h2>How the clues point to the traitor</h2>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>Clue (chapter)</th><th>🍳 Salty Sam</th><th>💍 Grimsby</th><th>🦜 Polly</th><th>🐈 Mr Whiskers</th></tr></thead>
+        <tbody>
+          <tr><td><b>Night Log</b> (1): the "Captain" gave orders while the Captain slept</td><td>—</td><td>—</td><td class="p">Can copy the Captain's voice</td><td>—</td></tr>
+          <tr><td><b>Sabotaged Compass</b> (2): lodestone + tiny three-pronged grip marks</td><td class="c">No claws</td><td class="c">No claws</td><td class="p">Bird feet grip in threes</td><td>Paws, not grips</td></tr>
+          <tr><td><b>Message in a Bottle</b> (3): "To my <i>feathered</i> little spy…"</td><td class="c">Not feathered</td><td class="c">Not feathered</td><td class="p">Feathered</td><td class="c">Not feathered</td></tr>
+          <tr><td><b>Grimsby's Ring</b> (4): found in the crow's nest with a green feather</td><td class="c">Peg leg can't climb</td><td class="c">Lost it patching the hull</td><td class="p">Green feather</td><td class="c">Never climbs rigging</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Branching finale</div>
+    <h2>Two endings</h2>
+    <div class="endings">
+      <div class="end"><h3>Right call: Polly</h3><p>Naming her breaks the curse. Polly reveals the "Isle of Echoes" is the Sea Witch's lighthouse. Morgana fights at normal strength (14 HP, attacks every 7s). Ending: <b>The Real Treasure</b>. The Sunken Compass points at whatever you want most, and it swings round to point at the crew.</p></div>
+      <div class="end bad"><h3>Wrong call: anyone else</h3><p>Polly cackles in the Captain's voice and flies the map to Morgana. Empowered witch (22 HP, attacks every 5s) in a storm. Ending: <b>Treasure… Mostly</b>. You win the Compass, Polly confesses, and the wrongly accused shipmate demands a very big apology dinner.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Run it</div>
+    <h2>Play with friends on your network</h2>
+    <div class="how">
+      <div>
+        <span class="cmd">cd C:\Task-RAG\pirate-crew
+npm install
+node server.js</span>
+        <p>Open <code>http://localhost:3000</code>. Friends on the same Wi-Fi open <code>http://&lt;your-PC-IP&gt;:3000</code> and type the ship code.</p>
+      </div>
+      <ol>
+        <li><b>WASD</b> to walk, drag the mouse to look, <b>Space</b> to jump.</li>
+        <li><b>E</b> to use things. Hold <b>E</b> to patch leaks or keep firing a cannon.</li>
+        <li>Follow the gold <b>!</b> markers to the next job.</li>
+        <li>If a job has nobody in it, anyone can do that work, just more slowly.</li>
+        <li>Lose all hull = shipwreck, and the chapter restarts at 70% hull.</li>
+      </ol>
+    </div>
+  </section>
+  <footer>Pirate Crew storyboard · frames match the playable build in story.js</footer>
+</div>
+
+<script>
+// ---------- tiny SVG scene kit ----------
+const C = { skin: '#ffd23f', ink: '#2a1a0d', wood: '#7a4a22', deck: '#c48a4e', sail: '#fff4d6' };
+const SKY = { calm: ['#8fd8ff', '#d9f3ff'], storm: ['#3a4452', '#5d6878'], fog: ['#8aa596', '#c3d6c9'], night: ['#0b1633', '#1d2d5c'], dawn: ['#ffb27a', '#ffe3b0'] };
+const SEA = { calm: '#1fa3c9', storm: '#24576a', fog: '#3d7f74', night: '#123a5a', dawn: '#2a8fb3' };
+let uid = 0;
+
+function fig(x, y, s, role, shirt) {
+  // toy-brick minifig, feet at (x,y), scale s
+  const pants = { captain: '#1d2a44', navigator: '#6b4a2b', builder: '#2f5fa8', soldier: '#3a3a3a', cook: '#888', grumpy: '#403040' }[role] || '#333';
+  let hat = '';
+  if (role === 'captain') hat = `<path d="M-14 -50 L14 -50 L8 -58 L0 -54 L-8 -58Z" fill="#1d1d24"/><rect x="-7" y="-62" width="14" height="9" rx="3" fill="#1d1d24"/><circle cx="0" cy="-56" r="2" fill="#fff"/>`;
+  if (role === 'navigator') hat = `<path d="M-10 -46 Q0 -60 10 -46Z" fill="#2f6fdf"/><path d="M-10 -48 l-6 4 l5 2Z" fill="#2f6fdf"/>`;
+  if (role === 'builder') hat = `<path d="M-11 -46 Q0 -62 11 -46Z" fill="#ffb400"/><rect x="-13" y="-47" width="26" height="3" rx="1.5" fill="#ffb400"/>`;
+  if (role === 'soldier') hat = `<path d="M-11 -46 Q0 -62 11 -46Z" fill="#b8c2cc"/><rect x="-1.5" y="-62" width="3" height="10" fill="#d9412e"/><ellipse cx="0" cy="-46" rx="13" ry="2.5" fill="#b8c2cc"/>`;
+  if (role === 'cook') hat = `<rect x="-8" y="-60" width="16" height="12" fill="#fff"/><circle cx="0" cy="-62" r="9" fill="#fff"/>`;
+  if (role === 'grumpy') hat = `<rect x="-10" y="-52" width="20" height="5" rx="2" fill="#555566"/>`;
+  const tool = { builder: `<rect x="14" y="-26" width="3" height="14" fill="#8a5a2b"/><rect x="11" y="-28" width="10" height="5" fill="#666b73"/>`,
+    soldier: `<rect x="15" y="-40" width="2.5" height="22" fill="#dfe6ee"/><rect x="12" y="-19" width="9" height="2.5" fill="#ffc93c"/>`,
+    navigator: `<rect x="13" y="-28" width="12" height="4" rx="2" fill="#c9962c"/>`, cook: `<rect x="14" y="-34" width="2" height="16" fill="#aaa"/>` }[role] || '';
+  const eyePatch = role === 'soldier' ? `<rect x="1" y="-41" width="6" height="5" rx="2" fill="#111"/><rect x="-10" y="-43" width="20" height="1.2" fill="#111"/>` : `<ellipse cx="4" cy="-38" rx="2.6" ry="3.2" fill="#fff"/><circle cx="4.4" cy="-37.6" r="1.6" fill="#111"/>`;
+  const beard = (role === 'captain' || role === 'grumpy' || role === 'cook') ? `<path d="M-6 -32 q6 4 12 0" stroke="${role === 'grumpy' ? '#777' : '#5a3214'}" stroke-width="2.5" fill="none" stroke-linecap="round"/>` : '';
+  const legs = role === 'cook'
+    ? `<rect x="-8" y="-14" width="7" height="14" fill="${pants}"/><rect x="2" y="-14" width="2.5" height="14" fill="#8a5a2b"/>`
+    : `<rect x="-8" y="-14" width="7" height="14" fill="${pants}"/><rect x="1" y="-14" width="7" height="14" fill="${pants}"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    ${legs}<rect x="-8" y="-17" width="16" height="4" fill="${pants}"/>
+    <path d="M-9 -17 L9 -17 L6.5 -32 L-6.5 -32Z" fill="${shirt}"/>
+    <rect x="-13" y="-31" width="4.5" height="13" rx="2" fill="${shirt}"/><rect x="8.5" y="-31" width="4.5" height="13" rx="2" fill="${shirt}"/>
+    <circle cx="-10.8" cy="-17" r="2.6" fill="${C.skin}"/><circle cx="10.8" cy="-17" r="2.6" fill="${C.skin}"/>
+    ${tool}
+    <rect x="-9" y="-48" width="18" height="16" rx="4" fill="${C.skin}"/><rect x="-4" y="-51" width="8" height="4" rx="1" fill="${C.skin}"/>
+    <ellipse cx="-4" cy="-38" rx="2.6" ry="3.2" fill="#fff"/><circle cx="-3.6" cy="-37.6" r="1.6" fill="#111"/>${eyePatch}
+    <path d="M-4 -34 q4 3 8 0" stroke="${C.ink}" stroke-width="1.4" fill="none" stroke-linecap="round"/>${beard}${hat}
+  </g>`;
+}
+function parrot(x, y, s = 1, glow) { return `<g transform="translate(${x} ${y}) scale(${s})">${glow ? `<circle cx="0" cy="-10" r="18" fill="#7dffb2" opacity=".35"/>` : ''}<ellipse cx="0" cy="-8" rx="6" ry="9" fill="#2ecc40"/><circle cx="0" cy="-19" r="5" fill="#2ecc40"/><path d="M4 -20 l5 2 l-5 2Z" fill="#ffd23f"/><circle cx="2" cy="-20" r="1.2" fill="#111"/><path d="M-5 -10 l-3 8 l5 -3Z" fill="#e74c3c"/><rect x="-1.5" y="0" width="3" height="7" fill="#2f6fdf"/></g>`; }
+function cat(x, y, s = 1) { return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-5" rx="12" ry="6" fill="#f39c12"/><circle cx="11" cy="-9" r="5.5" fill="#f39c12"/><path d="M8 -13 l2 -5 l2 4Z M12 -13 l2 -5 l2 4Z" fill="#f39c12"/><path d="M-12 -5 q-6 -10 2 -12" stroke="#f39c12" stroke-width="3" fill="none"/><path d="M9 -9 h2 M13 -9 h2" stroke="#111" stroke-width="1"/></g>`; }
+function ship(x, y, s = 1, ghost) {
+  const hull = ghost ? '#7dffb2' : C.wood, op = ghost ? .55 : 1, sail = ghost ? '#b8ffd9' : C.sail;
+  return `<g transform="translate(${x} ${y}) scale(${s})" opacity="${op}">
+    <rect x="-3" y="-120" width="5" height="120" fill="${ghost ? hull : '#5a3416'}"/><rect x="-62" y="-100" width="5" height="100" fill="${ghost ? hull : '#5a3416'}" />
+    <path d="M-40 -110 Q0 -100 38 -110 L34 -60 Q0 -52 -36 -60Z" fill="${sail}" stroke="#d8c59a"/>
+    <path d="M-88 -92 Q-60 -84 -32 -92 L-36 -50 Q-60 -44 -84 -50Z" fill="${sail}" stroke="#d8c59a"/>
+    ${ghost ? '' : `<rect x="2" y="-132" width="22" height="13" fill="#111"/><circle cx="13" cy="-126" r="3.6" fill="#fff"/>`}
+    <path d="M-120 -8 L110 -8 L80 22 L-100 22Z" fill="${hull}"/><rect x="-120" y="-12" width="230" height="6" fill="${ghost ? hull : '#8a5a2b'}"/>
+    <rect x="-100" y="8" width="185" height="4" fill="${ghost ? '#55ffaa' : '#c0392b'}"/>
+    ${[-70, -20, 30].map(cx => `<circle cx="${cx}" cy="2" r="4" fill="${ghost ? '#55ffaa' : '#22252b'}"/>`).join('')}
+  </g>`;
+}
+function waves(color, y, w = 320) { return `<path d="M0 ${y} ${Array.from({ length: 9 }, (_, i) => `Q${i * 40 + 20} ${y - 6} ${i * 40 + 40} ${y}`).join(' ')} L${w} 180 L0 180Z" fill="${color}"/><path d="M0 ${y + 10} ${Array.from({ length: 9 }, (_, i) => `Q${i * 40 + 20} ${y + 4} ${i * 40 + 40} ${y + 10}`).join(' ')}" stroke="#ffffff55" stroke-width="2" fill="none"/>`; }
+function sky(wx) { const id = 'g' + (uid++); const [a, b] = SKY[wx]; return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="320" height="180" fill="url(#${id})"/>`; }
+function deck() { return `<rect x="0" y="118" width="320" height="62" fill="${C.deck}"/>${Array.from({ length: 9 }, (_, i) => `<rect x="${i * 40}" y="118" width="2" height="62" fill="#9a6a35"/>`).join('')}<rect x="0" y="112" width="320" height="8" fill="#8a5a2b"/>`; }
+const svg = inner => `<svg viewBox="0 0 320 180" role="img" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const crate = (x, y) => `<rect x="${x}" y="${y - 18}" width="18" height="18" fill="#c8954f" stroke="#7a4c22" stroke-width="2"/><path d="M${x} ${y - 18} L${x + 18} ${y}" stroke="#7a4c22" stroke-width="2"/>`;
+const bang = (x, y, t = '!') => `<circle cx="${x}" cy="${y}" r="9" fill="#ffc93c" stroke="#6b3f1d" stroke-width="2"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-family="Lilita One" font-size="13" fill="#6b3f1d">${t}</text>`;
+const tentacle = (x, flip = 1) => `<path d="M${x} 180 C ${x + 10 * flip} 120, ${x - 30 * flip} 90, ${x + 8 * flip} 50 C ${x + 20 * flip} 40, ${x + 30 * flip} 60, ${x + 18 * flip} 70" stroke="#8e44ad" stroke-width="14" fill="none" stroke-linecap="round"/>${[150, 120, 95].map((yy, i) => `<circle cx="${x + (i % 2 ? -8 : 4) * flip}" cy="${yy}" r="3" fill="#ff9ff3"/>`).join('')}`;
+const rain = () => Array.from({ length: 40 }, (_, i) => `<line x1="${(i * 37) % 320}" y1="${(i * 53) % 120}" x2="${(i * 37) % 320 - 4}" y2="${(i * 53) % 120 + 12}" stroke="#bfd8ff" stroke-width="1.4" opacity=".7"/>`).join('');
+const bolt = x => `<path d="M${x} 0 l-10 34 h10 l-14 36 l26 -46 h-11 l9 -24Z" fill="#fff6a8"/>`;
+const leak = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="10" ry="4" fill="#1a0d04"/><path d="M${x - 4} ${y} Q${x} ${y - 30} ${x + 4} ${y}" fill="#5ed1f5"/>`;
+const bubble = (x, y, w, txt) => `<rect x="${x}" y="${y}" width="${w}" height="22" rx="8" fill="#fff" stroke="#2a1a0d" stroke-width="1.5"/><text x="${x + w / 2}" y="${y + 15}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="10.5" fill="#2a1a0d">${txt}</text>`;
+const witch = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-60" r="34" fill="#55ffee" opacity=".18"/><path d="M-30 0 L30 0 L8 -55 L-8 -55Z" fill="#5b2c83"/><rect x="-13" y="-76" width="26" height="22" rx="6" fill="#6ee07a"/><ellipse cx="0" cy="-76" rx="22" ry="4" fill="#1d1d24"/><path d="M-12 -78 L4 -112 L12 -78Z" fill="#1d1d24"/><circle cx="-5" cy="-67" r="2.6" fill="#ff2244"/><circle cx="5" cy="-67" r="2.6" fill="#ff2244"/><rect x="28" y="-80" width="3" height="80" fill="#3a2410"/><circle cx="30" cy="-84" r="7" fill="#55ffee"/></g>`;
+const lighthouse = (x, y, col, rays) => `<rect x="${x - 6}" y="${y - 40}" width="12" height="40" fill="#ddd"/><rect x="${x - 8}" y="${y - 48}" width="16" height="9" fill="${col}"/>${rays ? `<path d="M${x} ${y - 44} L${x - 40} ${y - 60} L${x - 40} ${y - 30}Z M${x} ${y - 44} L${x + 40} ${y - 60} L${x + 40} ${y - 30}Z" fill="${col}" opacity=".3"/>` : ''}`;
+
+// ---------- data ----------
+const ROLES = [
+  { role: 'captain', shirt: '#e74c3c', name: 'Captain', stat: 'max 1 · helm + final accusation', desc: 'Turns the wheel once the Navigator finds the heading, and has the final say on who the traitor is.' },
+  { role: 'navigator', shirt: '#3498db', name: 'Navigator', stat: 'max 1 · star-chart riddles', desc: 'Only the Navigator can read the star chart. A wrong answer runs the ship onto rocks.' },
+  { role: 'builder', shirt: '#2ecc71', name: 'Builder', stat: 'max 2 · repairs 4× faster', desc: 'Holds the hammer. Patches leaks before the hold floods and the hull starts to sink.' },
+  { role: 'soldier', shirt: '#f1c40f', name: 'Soldier', stat: 'up to 8 · 0.7s reload, 90% aim', desc: 'Runs the four deck cannons against the Kraken, the Ghost Ship and the Sea Witch.' },
+];
+const SUSPECTS = [
+  { art: () => fig(80, 120, 1.7, 'cook', '#ffffff'), name: 'Salty Sam', stat: 'the Cook · red herring', desc: 'Peg leg, fish stew, loud opinions. His peg leg gets him cleared in chapter 4.' },
+  { art: () => fig(80, 120, 1.7, 'grumpy', '#7f8c8d'), name: 'First Mate Grimsby', stat: 'the Grumpy · red herring', desc: 'Accuses the Captain in chapter 1. His lost ring makes him look guilty in chapter 4.' },
+  { art: () => parrot(80, 110, 3), name: 'Polly', stat: 'the Parrot · the traitor', desc: 'Cursed by Morgana the Sea Witch to mimic the Captain and whisper false orders.' },
+  { art: () => cat(80, 110, 2.6), name: 'Mister Whiskers', stat: 'the Ship Cat · red herring', desc: 'Sharp claws, but they are the wrong shape for the marks on the compass.' },
+];
+const crew4 = (y = 150, s = 1.3) => fig(60, y, s, 'captain', '#e74c3c') + fig(125, y, s, 'navigator', '#3498db') + fig(190, y, s, 'builder', '#2ecc71') + fig(255, y, s, 'soldier', '#f1c40f');
+
+const CHAPTERS = [
+  { title: 'Prologue: The Lobby', wx: 'harbour · menu screens', frames: [
+    { art: () => svg(sky('dawn') + waves(SEA.dawn, 125) + ship(170, 128, .55) + `<rect x="18" y="20" width="120" height="80" rx="10" fill="#fff4d6" stroke="#6b3f1d" stroke-width="3"/><text x="78" y="44" text-anchor="middle" font-family="Lilita One" font-size="13" fill="#d9412e">Ship code</text><text x="78" y="70" text-anchor="middle" font-family="Lilita One" font-size="24" fill="#d9412e" letter-spacing="4">FXNC</text><rect x="38" y="78" width="80" height="14" rx="5" fill="#d9412e"/><text x="78" y="88.5" text-anchor="middle" font-family="Lilita One" font-size="9" fill="#fff">Set Sail!</text>`),
+      h: 'Create a Ship', line: '', play: 'Host types a pirate name, picks a colour, clicks Create a Ship and gets a 4-letter room code.' },
+    { art: () => svg(sky('dawn') + deck() + crew4(165, 1.4) + bubble(20, 22, 120, 'Bootstrap climbed aboard!') + bubble(180, 50, 120, 'Joined with code FXNC')),
+      h: 'Crew joins', line: '', play: 'Friends enter the code (or open the shared link). Up to 8 players share one ship and see each other walk around the deck in real time.' },
+    { art: () => svg(`<rect width="320" height="180" fill="#f7ecd2"/>` + ROLES.map((r, i) => `<rect x="${12 + i * 77}" y="18" width="70" height="146" rx="8" fill="#fff" stroke="${i === 0 ? '#ffc93c' : '#8a5a2b'}" stroke-width="${i === 0 ? 4 : 2}"/>` + fig(47 + i * 77, 130, 1.6, r.role, r.shirt) + `<text x="${47 + i * 77}" y="154" text-anchor="middle" font-family="Lilita One" font-size="11" fill="#2a1a0d">${r.name}</text>`).join('')),
+      h: 'Pick your job', line: '', play: 'Each player picks Captain, Navigator, Builder or Soldier. Taken slots are locked. The host presses Set Sail.' },
+  ]},
+  { title: 'Chapter 1: Setting Sail from Barnacle Bay', wx: 'calm · dawn', frames: [
+    { art: () => svg(sky('dawn') + deck() + crate(40, 150) + crate(240, 160) + crate(270, 140) + bang(49, 120) + bang(279, 112) + fig(150, 165, 1.4, 'captain', '#e74c3c') + fig(200, 160, 1.2, 'builder', '#2ecc71') + parrot(110, 110, 1.3) + bubble(160, 40, 140, 'Load the supplies, crew!')),
+      h: 'The battered map', line: '<b>Captain:</b> "Load the supplies and we sail for the Isle of Echoes!"', play: 'Tutorial. Anyone grabs 4 crates (E) while learning to walk, jump and follow the gold ! markers.' },
+    { art: () => svg(sky('calm') + waves(SEA.calm, 120) + ship(160, 125, .6) + `<circle cx="270" cy="40" r="18" fill="#fff6c8"/>`),
+      h: 'Out of the bay', line: '<b>Narrator:</b> "The sails fill with wind…"', play: 'An 8-second sailing beat with the ocean rolling past. Players explore the deck and meet the four NPCs.' },
+    { twist: 'TWIST', art: () => svg(sky('calm') + deck() + fig(80, 165, 1.4, 'grumpy', '#7f8c8d') + fig(230, 165, 1.4, 'captain', '#e74c3c') + bubble(20, 30, 150, 'Why order us NORTH last night?!') + bubble(180, 60, 120, 'I gave no such order...') + `<rect x="140" y="135" width="34" height="24" fill="#fff4d6" stroke="#6b3f1d" stroke-width="2"/>` + bang(157, 124, '?')),
+      h: 'Clue 1: The Night Log', line: '"CAPTAIN ORDERS: turn NORTH." The Captain was asleep.', play: 'A glowing bottle appears on deck. Whoever grabs it reveals the clue to everyone, and it gets pinned to the Mystery Board.' },
+  ]},
+  { title: 'Chapter 2: The Whispering Storm', wx: 'storm · rain · lightning', frames: [
+    { art: () => svg(sky('storm') + bolt(250) + deck() + rain() + leak(70, 150) + leak(190, 165) + fig(110, 165, 1.4, 'builder', '#2ecc71') + bang(70, 125, '🔨') + bubble(150, 30, 150, 'The hull is springing leaks!')),
+      h: 'Leaks everywhere', line: '<b>Builder:</b> "Grab me hammer!"', play: '4 leaks burst open over 20s. Builders hold E to patch them at 4× speed. Open leaks flood the hold, and a full hold damages the hull.' },
+    { art: () => svg(`<rect width="320" height="180" fill="#e9d29a"/><rect x="6" y="6" width="308" height="168" fill="none" stroke="#6b3f1d" stroke-width="5"/>` + fig(50, 165, 1.5, 'navigator', '#3498db') + `<text x="190" y="50" text-anchor="middle" font-family="Courier Prime" font-size="11" fill="#2a1a0d">"When the storm sings and the</text><text x="190" y="66" text-anchor="middle" font-family="Courier Prime" font-size="11" fill="#2a1a0d">needle lies, sail to where</text><text x="190" y="82" text-anchor="middle" font-family="Courier Prime" font-size="11" fill="#2a1a0d">the sun says its goodbyes."</text>` + ['N', 'E', 'W', 'S'].map((d, i) => `<rect x="${108 + i * 44}" y="110" width="36" height="26" rx="6" fill="${d === 'W' ? '#2ecc71' : '#1fa3c9'}"/><text x="${126 + i * 44}" y="128" text-anchor="middle" font-family="Lilita One" font-size="14" fill="#fff">${d}</text>`).join('')),
+      h: 'Star-chart riddle', line: 'Answer: <b>West</b>, where the sun sets.', play: 'Only the Navigator can open the chart. A wrong pick costs 8 hull and opens a new leak. After a right pick the Captain must turn the wheel to lock in the heading.' },
+    { twist: 'TWIST', art: () => svg(sky('calm') + deck() + `<circle cx="160" cy="80" r="44" fill="#c9962c"/><circle cx="160" cy="80" r="36" fill="#fff4d6"/><path d="M160 50 L166 80 L160 110 L154 80Z" fill="#d9412e"/><rect x="146" y="92" width="28" height="12" rx="3" fill="#555"/>` + [[120, 60], [196, 64], [130, 112]].map(([x, y]) => `<path d="M${x} ${y} l4 -6 M${x + 5} ${y} l4 -6 M${x + 10} ${y} l4 -6" stroke="#2a1a0d" stroke-width="1.5"/>`).join('') + fig(260, 165, 1.3, 'navigator', '#3498db')),
+      h: 'Clue 2: The Sabotaged Compass', line: 'A hidden lodestone, and tiny claw marks in groups of three.', play: 'The compass didn\'t break, somebody fixed it to spin. The claw marks start to rule out suspects.' },
+  ]},
+  { title: 'Chapter 3: The Kraken\'s Toll', wx: 'calm, then very much not', frames: [
+    { art: () => svg(sky('calm') + waves(SEA.calm, 120) + tentacle(40) + tentacle(285, -1) + ship(160, 128, .55) + `<circle cx="225" cy="80" r="10" fill="#ff7b00"/><circle cx="225" cy="80" r="18" fill="#ffaa33" opacity=".4"/>`),
+      h: 'TENTACLES!', line: '<b>Soldier:</b> "Man the cannons!"', play: 'Boss fight: Kraken, 12 HP. Soldiers hold E on any of 4 cannons. Every 6s a tentacle slams the hull (−7) and opens a leak, so Builders stay busy.' },
+    { twist: 'TWIST', art: () => svg(sky('calm') + waves(SEA.calm, 120) + tentacle(250, -1) + `<g transform="rotate(-20 140 110)"><rect x="110" y="100" width="56" height="20" rx="9" fill="#9be7ff" opacity=".8"/><rect x="118" y="105" width="38" height="10" fill="#fff4d6"/><rect x="164" y="104" width="10" height="12" fill="#8a5a2b"/></g>` + bubble(30, 30, 190, '"To my feathered little spy..."')),
+      h: 'Clue 3: Message in a Bottle', line: '"Lead the fools to MY lighthouse. — Morgana, the Sea Witch"', play: 'The beaten Kraken coughs up a bottle. It was warning the crew, not hunting them. "Feathered" is the big hint.' },
+    { art: () => svg(sky('calm') + waves(SEA.calm, 118) + [40, 110, 180, 250].map(x => `<path d="M${x} 130 l14 -50 l14 50Z" fill="#5d5d5d"/>`).join('') + ['1', '2', '3'].map((n, i) => `<text x="${82 + i * 70}" y="150" text-anchor="middle" font-family="Lilita One" font-size="18" fill="${n === '2' ? '#ffc93c' : '#fff'}">${n}</text>`).join('') + bubble(60, 20, 200, 'Masts on our ship, taken from four...')),
+      h: 'Teeth of the Reef', line: 'Our ship has 2 masts, 4 − 2 = <b>Gap 2</b>.', play: 'Riddle number 2, with 2 more leaks at the same time. It rewards players who looked around the ship.' },
+  ]},
+  { title: 'Chapter 4: Fog of Lies', wx: 'thick green fog', frames: [
+    { art: () => svg(sky('fog') + waves(SEA.fog, 120) + ship(110, 120, .5, true) + lighthouse(220, 118, '#e74c3c', true) + lighthouse(265, 118, '#2ecc71', false) + lighthouse(300, 118, '#ffffff', true) + `<rect width="320" height="180" fill="#c3d6c9" opacity=".35"/>`),
+      h: 'The Ghost Ship', line: '<b>A voice like the Captain\'s:</b> "Sail toward the singing light! Trust me!"', play: 'Two jobs at once: Soldiers fight the Ghost Ship (10 HP) while the Navigator picks the green, silent lighthouse. The fake Captain voice is the traitor speaking.' },
+    { twist: 'TWIST', art: () => svg(sky('fog') + `<rect x="150" y="0" width="8" height="180" fill="#5a3416"/><path d="M110 70 L200 70 L190 100 L120 100Z" fill="#8a5a2b"/><circle cx="160" cy="58" r="9" fill="none" stroke="#cfd6dd" stroke-width="4"/><path d="M168 52 q14 -10 18 6" stroke="#2ecc40" stroke-width="5" fill="none" stroke-linecap="round"/>` + fig(60, 170, 1.4, 'grumpy', '#7f8c8d') + bubble(10, 120, 120, 'MY RING?!')),
+      h: 'Clue 4: Grimsby\'s Lost Ring', line: 'Up in the crow\'s nest, with one bright green feather stuck in it.', play: 'This looks bad for Grimsby, but it clears Sam (peg leg can\'t climb) and the cat (never climbs the rigging). The feather points at Polly.' },
+  ]},
+  { title: 'Chapter 5: The Captain\'s Call', wx: 'night · stars · lanterns', frames: [
+    { art: () => svg(sky('night') + Array.from({ length: 30 }, (_, i) => `<circle cx="${(i * 71) % 320}" cy="${(i * 29) % 70}" r="1" fill="#fff"/>`).join('') + `<rect x="90" y="20" width="140" height="92" fill="#a0703c" stroke="#6b3f1d" stroke-width="4"/>` + [[100, 30, '#fff4d6'], [165, 30, '#ffe08a'], [100, 72, '#d6f0ff'], [165, 72, '#ffd6e0']].map(([x, y, c]) => `<rect x="${x}" y="${y}" width="54" height="34" fill="${c}"/>`).join('') + `<path d="M127 47 L192 47 L192 89 L127 89Z" stroke="#d9412e" stroke-width="2" fill="none"/>` + crew4(172, 1.2)),
+      h: 'The Mystery Board', line: '<b>Captain:</b> "Tell me who it is. I make the final call."', play: 'Everyone opens the board and suggests a suspect. The tally is shown live. The Captain\'s vote is the final accusation (with no Captain aboard, the majority decides).' },
+    { twist: 'BRANCH', art: () => svg(sky('night') + waves(SEA.night, 130) + witch(230, 150, 1.1) + parrot(80, 100, 2.2, true) + bubble(20, 20, 150, 'SQUAWK! She cursed me!')),
+      h: 'The traitor revealed', line: 'Right call: the curse breaks. Wrong call: Polly flies off with the map.', play: 'Final boss: Morgana the Sea Witch. 14 HP if you guessed right, 22 HP in a storm if you guessed wrong. Every job matters at once.' },
+    { art: () => svg(sky('calm') + waves(SEA.calm, 140) + `<rect x="120" y="100" width="80" height="44" fill="#8a5a2b"/><path d="M120 100 Q160 70 200 100Z" fill="#a0703c"/><rect x="120" y="112" width="80" height="6" fill="#ffc93c"/><circle cx="160" cy="88" r="16" fill="#ffc93c" opacity=".6"/><circle cx="160" cy="88" r="10" fill="#fff4d6" stroke="#c9962c" stroke-width="3"/><path d="M160 80 L163 88 L160 96 L157 88Z" fill="#d9412e"/>` + fig(60, 170, 1.2, 'captain', '#e74c3c') + fig(255, 170, 1.2, 'soldier', '#f1c40f') + parrot(270, 100, 1.4)),
+      h: 'The Real Treasure', line: 'The Sunken Compass points at whatever you want most: the crew.', play: 'Someone opens the chest and the ending screen shows voyage time, hull left, shipwrecks and whether you caught the traitor. The host can choose Sail Again.' },
+  ]},
+];
+
+// ---------- render ----------
+document.getElementById('hero').innerHTML = svg(sky('dawn') + waves(SEA.dawn, 128) + ship(170, 130, .62) + parrot(60, 70, 1.6) + `<circle cx="270" cy="38" r="16" fill="#fff6c8"/>`);
+const whoCard = (art, name, stat, desc) => `<div class="who">${art}<h3>${name}</h3><div class="stat">${stat}</div><p>${desc}</p></div>`;
+document.getElementById('crew').innerHTML = ROLES.map(r => whoCard(`<svg viewBox="0 0 160 130">${fig(80, 122, 2, r.role, r.shirt)}</svg>`, r.name, r.stat, r.desc)).join('');
+document.getElementById('suspects').innerHTML = SUSPECTS.map(s => whoCard(`<svg viewBox="0 0 160 130">${s.art()}</svg>`, s.name, s.stat, s.desc)).join('');
+let n = 0;
+document.getElementById('board').innerHTML = CHAPTERS.map(ch => `<div class="chapter"><header><h3>${ch.title}</h3><span class="wx">${ch.wx}</span></header><div class="frames">${ch.frames.map(f => `
+  <article class="frame"><div class="shot">${f.art()}<span class="no">FRAME ${String(++n).padStart(2, '0')}</span>${f.twist ? `<span class="twist">${f.twist}</span>` : ''}</div>
+  <div class="txt"><h4>${f.h}</h4>${f.line ? `<div class="line">${f.line}</div>` : ''}<div class="play">${f.play}</div></div></article>`).join('')}</div></div>`).join('');
+</script>

@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap');
+:root {
+  --wood: #6b3f1d; --wood2: #8a5a2b; --paper: #fff4d6; --ink: #2b1a0e;
+  --gold: #ffcc33; --red: #e74c3c; --sea: #1fa3c9; --good: #2ecc71; --bad: #ff5e57;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b3d5c; font-family: 'Nunito', system-ui, sans-serif; color: var(--ink); }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.hidden { display: none !important; }
+h1, h2, .chapter-title, .card, .btn, .who { font-family: 'Lilita One', 'Trebuchet MS', sans-serif; letter-spacing: .5px; }
+
+.panel {
+  background: var(--paper); border: 4px solid var(--wood); border-radius: 18px;
+  box-shadow: 0 6px 0 var(--wood), 0 12px 30px rgba(0,0,0,.35);
+}
+.screen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.lobby-panel { width: min(520px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 22px 26px; text-align: center; }
+.lobby-panel h1 { margin: 0; font-size: 44px; color: var(--red); text-shadow: 3px 3px 0 var(--wood); }
+.lobby-panel h2 { margin: 2px 0 16px; font-size: 20px; color: var(--wood); }
+label { display: block; font-weight: 800; text-align: left; margin-bottom: 10px; }
+input { font: inherit; padding: 10px 12px; border-radius: 12px; border: 3px solid var(--wood2); width: 100%; background: #fff; }
+.label { font-weight: 800; text-align: left; margin: 12px 0 6px; }
+.row { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+.code-input { width: 130px; text-transform: uppercase; text-align: center; font-size: 22px; letter-spacing: 6px; }
+.or { margin: 14px 0 2px; color: var(--wood2); font-weight: 800; }
+.err { color: var(--bad); font-weight: 800; min-height: 1.2em; margin-top: 8px; }
+.hint { color: #7a5a3a; font-size: 13px; margin: 4px 0; }
+.btn {
+  font-size: 18px; border: 0; border-radius: 14px; padding: 10px 18px; cursor: pointer; color: #fff;
+  background: var(--red); box-shadow: 0 5px 0 #a0281b; transition: transform .08s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #a0281b; }
+.btn.big { font-size: 24px; padding: 12px 26px; width: 100%; margin-top: 6px; }
+.btn.tiny { font-size: 13px; padding: 4px 10px; box-shadow: 0 3px 0 #a0281b; }
+.btn.alt { background: var(--sea); box-shadow: 0 5px 0 #11708c; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.colors { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.colors button { width: 38px; height: 38px; border-radius: 50%; border: 4px solid #fff; cursor: pointer; box-shadow: 0 0 0 2px var(--wood2); }
+.colors button.sel { box-shadow: 0 0 0 4px var(--gold); transform: scale(1.12); }
+.room-code { font-size: 20px; font-weight: 800; }
+.room-code b { font-family: 'Lilita One'; font-size: 32px; color: var(--red); letter-spacing: 6px; }
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.role {
+  border: 3px solid var(--wood2); border-radius: 14px; padding: 8px; background: #fff; cursor: pointer; text-align: left; font: inherit;
+}
+.role.sel { border-color: var(--gold); background: #fff8c8; box-shadow: 0 0 0 3px var(--gold); }
+.role .rt { font-family: 'Lilita One'; font-size: 18px; }
+.role .rd { font-size: 12px; color: #6a4a2a; }
+.role .rc { float: right; font-size: 12px; font-weight: 800; color: var(--wood2); }
+.crew { list-style: none; padding: 0; margin: 0 0 8px; text-align: left; }
+.crew li { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-bottom: 2px dashed #e7d3a8; font-weight: 800; }
+.dot { width: 16px; height: 16px; border-radius: 50%; display: inline-block; border: 2px solid #0003; }
+
+/* HUD */
+.obj { position: fixed; top: 12px; left: 12px; width: min(340px, 46vw); padding: 10px 14px; }
+.chapter-title { font-size: 18px; color: var(--red); }
+#objectives { list-style: none; padding: 0; margin: 6px 0 0; font-weight: 800; font-size: 14px; }
+#objectives li { margin: 4px 0; }
+#objectives li.done { color: #3a9d5d; text-decoration: line-through; }
+.bars { position: fixed; top: 12px; right: 12px; width: min(260px, 44vw); padding: 10px 14px; font-weight: 800; font-size: 13px; }
+.bar { height: 14px; background: #d9c59a; border-radius: 8px; overflow: hidden; margin: 2px 0 6px; border: 2px solid var(--wood2); }
+.fill { height: 100%; width: 100%; transition: width .3s; }
+.fill.hull { background: linear-gradient(90deg, #2ecc71, #a3e635); }
+.fill.water { background: linear-gradient(90deg, #1fa3c9, #5ed1f5); }
+.fill.enemy { background: linear-gradient(90deg, #9b59b6, #e84393); }
+.clue-count { margin-top: 4px; }
+.role-badge { position: fixed; bottom: 14px; left: 12px; padding: 8px 14px; font-weight: 800; font-size: 14px; max-width: 320px; }
+.role-badge b { font-family: 'Lilita One'; font-size: 18px; color: var(--red); }
+.prompt {
+  position: fixed; left: 50%; bottom: 120px; transform: translateX(-50%); background: #2b1a0ee0; color: #fff;
+  padding: 10px 18px; border-radius: 14px; font-weight: 800; font-size: 16px; border: 3px solid var(--gold);
+}
+.prompt kbd { background: var(--gold); color: var(--ink); border-radius: 6px; padding: 1px 8px; font-family: 'Lilita One'; }
+.toasts { position: fixed; top: 140px; right: 12px; width: min(300px, 70vw); display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+.toast { background: #2b1a0ee8; color: #fff; padding: 8px 12px; border-radius: 12px; font-weight: 800; font-size: 13px; animation: pop .25s ease-out; }
+.toast.good { border-left: 6px solid var(--good); }
+.toast.bad { border-left: 6px solid var(--bad); }
+@keyframes pop { from { transform: scale(.7); opacity: 0; } }
+.chat { position: fixed; right: 12px; bottom: 34px; width: min(300px, 60vw); }
+#chat-log { max-height: 140px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; font-weight: 800; font-size: 13px; color: #fff; text-shadow: 0 1px 2px #000; }
+#chat-in { margin-top: 4px; padding: 6px 10px; font-size: 13px; opacity: .8; }
+.help { position: fixed; bottom: 6px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 12px; font-weight: 800; text-shadow: 0 1px 3px #000; white-space: nowrap; }
+
+.story {
+  position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); width: min(680px, calc(100% - 32px));
+  background: var(--paper); border: 4px solid var(--wood); border-radius: 18px; padding: 14px 20px 10px; cursor: pointer;
+  box-shadow: 0 6px 0 var(--wood), 0 16px 40px rgba(0,0,0,.4);
+}
+.story .who { color: var(--red); font-size: 20px; }
+.story .text { font-size: 18px; font-weight: 800; min-height: 2.6em; }
+.story .next { text-align: right; font-size: 12px; color: var(--wood2); }
+.card {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px;
+  font-size: clamp(30px, 6vw, 64px); color: var(--gold); text-shadow: 4px 4px 0 var(--wood), 0 0 30px #000; pointer-events: none;
+  animation: card 3.2s ease-in-out forwards;
+}
+@keyframes card { 0% { opacity: 0; transform: scale(1.4); } 15%, 80% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+.flash { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s; }
+.modal { position: fixed; inset: 0; background: #0008; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal-box { width: min(620px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 18px 22px; }
+.modal-box h3 { font-family: 'Lilita One'; color: var(--red); font-size: 26px; margin: 0 0 8px; }
+.modal-box p { font-weight: 800; white-space: pre-line; font-size: 16px; }
+.choices { display: grid; gap: 8px; margin: 10px 0; }
+.clue-list { display: grid; gap: 8px; }
+.clue-card { background: #fff; border: 2px dashed var(--wood2); border-radius: 12px; padding: 8px 12px; font-size: 14px; font-weight: 800; }
+.clue-card b { color: var(--red); }
+.suspects { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.suspect { background: #fff; border: 3px solid var(--wood2); border-radius: 14px; padding: 8px; font-size: 13px; font-weight: 800; }
+.suspect .em { font-size: 30px; }
+.suspect .nm { font-family: 'Lilita One'; font-size: 17px; }
+.suspect .votes { color: var(--red); font-size: 12px; }
+.suspect button { margin-top: 6px; width: 100%; font-size: 15px; }
+@media (max-width: 640px) {
+  .help { display: none; }
+  .chat { display: none; }
+  .obj { font-size: 12px; }
+}
