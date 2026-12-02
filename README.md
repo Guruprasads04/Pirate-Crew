@@ -12,6 +12,7 @@
   <img alt="WebSocket" src="https://img.shields.io/badge/realtime-WebSocket-ff9f1c">
   <img alt="Players 1–8" src="https://img.shields.io/badge/players-1%E2%80%938-e74c3c">
   <img alt="No build step" src="https://img.shields.io/badge/build%20step-none-2ecc71">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-9b59b6">
 </p>
 
@@ -57,7 +58,7 @@
 | 🐙 **Set-piece battles** | The Kraken, a Ghost Ship and Morgana the Sea Witch — all fought from four deck cannons. |
 | 🕵️ **A real whodunit** | Four suspects, four clues, twists in every chapter, and a final accusation that **branches the ending**. |
 | ⚖️ **Scales to your crew** | Play solo or with eight. Missing a job? Anyone can do it, just slower. Enemy health scales with crew size. |
-| 🪶 **Zero build step** | Plain Node + browser ES modules. `npm install`, `npm start`, done. |
+| 🪶 **Zero build step** | Plain Node + browser ES modules. `npm install`, `npm start`, done. MIT-licensed. |
 
 ---
 
@@ -281,6 +282,10 @@ Issues and pull requests are welcome. For a change to gameplay, run both playtes
 1. Fork the repo and create a branch: `git checkout -b feature/my-idea`
 2. Make your change and run `npm run playtest`
 3. Open a pull request describing what changed and why
+
+## 📄 License
+
+Released under the [MIT License](LICENSE) — free to play, fork, mod and share.
 
 ## 🙏 Built with
 
