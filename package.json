@@ -1,12 +1,30 @@
 {
   "name": "pirate-crew",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Online co-op pirate mystery for 1–8 players: toy-brick 3D crew, four jobs, five chapters and a traitor aboard. Node + WebSocket + Three.js.",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "playtest": "node test/playthrough.js polly",
+    "playtest:wrong": "node test/playthrough.js sam"
   },
-  "keywords": [],
+  "keywords": [
+    "game",
+    "multiplayer",
+    "co-op",
+    "pirate",
+    "mystery",
+    "threejs",
+    "websocket",
+    "browser-game"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Guruprasads04/Pirate-Crew.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "author": "",
   "license": "ISC",
   "type": "commonjs",
