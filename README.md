@@ -37,7 +37,7 @@
   <img src="docs/media/trailer-poster.jpg" alt="Watch the Pirate Crew trailer" width="80%">
 </a>
 
-**[▶ Watch the 50-second trailer (MP4, with music)](docs/media/trailer.mp4)**
+**[▶ Watch the 50-second trailer (MP4 · narrated, with music)](docs/media/trailer.mp4)**
 
 <img src="docs/media/gameplay.gif" alt="Gameplay: the crew lines up, patches leaks in a storm, fights the Kraken and sails into the fog" width="80%">
 
@@ -289,7 +289,7 @@ Released under the [MIT License](LICENSE) — free to play, fork, mod and share.
 
 ## 🙏 Built with
 
-[Three.js](https://threejs.org) for 3D · [ws](https://github.com/websockets/ws) for real-time networking · [Lilita One](https://fonts.google.com/specimen/Lilita+One) & [Nunito](https://fonts.google.com/specimen/Nunito) for type. Every model and sound effect in the game is generated in code; the trailer music is synthesized too.
+[Three.js](https://threejs.org) for 3D · [ws](https://github.com/websockets/ws) for real-time networking · [Lilita One](https://fonts.google.com/specimen/Lilita+One) & [Nunito](https://fonts.google.com/specimen/Nunito) for type. Every model and sound effect in the game is generated in code; the trailer music is synthesized too, and the trailer narration was voiced with [OmniVoice](https://github.com/k2-fsa/OmniVoice) (k2-fsa, Apache-2.0) using a designed — not cloned — narrator voice.
 
 <div align="center">
 <br>
